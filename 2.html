@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>666</title>
+  <!-- 引入ECharts库（在线CDN，无需下载） -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+  <style>
+    /* 图表容器样式：让图表居中、有一定大小 */
+    .chart {
+      width: 600px;
+      height: 400px;
+      margin: 20px auto;
+      border: 1px solid #dec1c1;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. GDP折线图容器 -->
+  <div class="chart" id="gdpLineChart"></div>
+  <!-- 2. 2024年产业构成饼图容器 -->
+  <div class="chart" id="industryPieChart"></div>
+
+  <script>
+    // ---------- 1. 绘制GDP折线图 ----------
+    var gdpLineChart = echarts.init(document.getElementById('gdpLineChart'));
+    // 示例数据（需替换为真实数据！）
+    var years = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'];
+    var gdpValues = [688858, 746395, 832036, 919281, 986515, 1013567, 1149237, 1210207, 1260582, 1300000]; 
+    var lineOption = {
+      title: { text: '近十年我国国内生产总值（GDP）折线图' },
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'category', data: years },
+      yAxis: { type: 'value', name: 'GDP（亿元）' },
+      series: [{ name: 'GDP', type: 'line', data: gdpValues }]
+    };
+    gdpLineChart.setOption(lineOption);
+
+    // ---------- 2. 绘制2024年产业构成饼图 ----------
+    var industryPieChart = echarts.init(document.getElementById('industryPieChart'));
+    // 示例数据（需替换为2024年真实数据！）
+    var pieData2024 = [
+      { name: '第一产业', value: 85000 },
+      { name: '第二产业', value: 450000 },
+      { name: '第三产业', value: 765000 }
+    ];
+    var pieOption = {
+      title: { text: '2024年我国国内生产总值产业构成饼图' },
+      tooltip: { trigger: 'item', formatter: '{b}: {c} 亿元 ({d}%)' },
+      series: [{ name: '产业构成', type: 'pie', data: pieData2024 }]
+    };
+    industryPieChart.setOption(pieOption);
+  </script>
+</body>
+</html>

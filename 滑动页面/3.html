@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面滑动切换效果</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .page-transition {
+                transition: transform 0.5s ease-in-out;
+            }
+            .slide-out {
+                transform: translateX(-100%);
+            }
+            .page {
+                min-height: 100vh;
+                width: 100%;
+                position: absolute;
+                top: 0;
+                left: 0;
+                overflow: hidden;
+            }
+            .page-2 {
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in-out;
+            }
+            .page-2.active {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="m-0 p-0 font-sans">
+    <!-- 第一个页面 -->
+    <div id="page1" class="page page-transition bg-gradient-to-br from-blue-50 to-indigo-100 flex flex-col items-center justify-center p-6">
+        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-primary mb-8 text-center">第一页</h1>
+        <p class="text-gray-600 text-lg max-w-md text-center mb-12">点击下方按钮或页面任意位置，滑到下一页</p>
+        <button id="nextBtn" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary/50">
+            <i class="fa fa-arrow-right mr-2"></i>下一页
+        </button>
+        
+        <div class="absolute bottom-6 text-gray-400 text-sm">
+            提示：也可以点击页面任意位置
+        </div>
+    </div>
+    
+    <!-- 第二个页面 -->
+    <div id="page2" class="page page-2 bg-gradient-to-br from-green-50 to-teal-100 flex flex-col items-center justify-center p-6">
+        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-secondary mb-8 text-center">第二页</h1>
+        <p class="text-gray-600 text-lg max-w-md text-center mb-12">这是第二个页面，可以点击返回第一页</p>
+        <button id="prevBtn" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-secondary/50">
+            <i class="fa fa-arrow-left mr-2"></i>上一页
+        </button>
+    </div>
+
+    <script>
+        // 获取页面元素
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        
+        // 下一页函数
+        function goToNextPage() {
+            page1.classList.add('slide-out');
+            // 稍微延迟一下，让动画更流畅
+            setTimeout(() => {
+                page2.classList.add('active');
+            }, 50);
+        }
+        
+        // 上一页函数
+        function goToPrevPage() {
+            page2.classList.remove('active');
+            setTimeout(() => {
+                page1.classList.remove('slide-out');
+            }, 50);
+        }
+        
+        // 绑定点击事件
+        nextBtn.addEventListener('click', goToNextPage);
+        prevBtn.addEventListener('click', goToPrevPage);
+        
+        // 点击页面1的任意位置也可以切换
+        page1.addEventListener('click', function(e) {
+            // 避免点击按钮时触发两次
+            if (e.target !== nextBtn && !nextBtn.contains(e.target)) {
+                goToNextPage();
+            }
+        });
+        
+        // 点击页面2的任意位置也可以切换回去
+        page2.addEventListener('click', function(e) {
+            if (e.target !== prevBtn && !prevBtn.contains(e.target)) {
+                goToPrevPage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head><title>狗叫</title>
+    <!-- 引入ECharts库（无需下载，直接用在线链接） -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        /* 设置图表容器大小 */
+        #frequencyChart {
+            width: 600px;
+            height: 400px;
+            margin: 20px auto; /* 图表居中 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 图表容器（图表会渲染在这里） -->
+    <div id="frequencyChart"></div>
+
+    <script>
+        // 初始化图表
+        var myChart = echarts.init(document.getElementById('frequencyChart'));
+
+        // 配置图表参数（数据+样式）
+        var option = {
+            // 图表标题（说明图表含义）
+            title: {
+                text: 'A-E类别的频数分布柱状图',
+                left: 'center', // 标题居中
+                textStyle: { fontSize: 16, fontWeight: 'bold' }
+            },
+            // 坐标轴提示（hover柱子时显示“类别+频数”）
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'shadow' } // 鼠标hover时显示阴影指针
+            },
+            // 横轴（类别轴）
+            xAxis: {
+                type: 'category',
+                data: ['A', 'B', 'C', 'D', 'E'], // 类别数据
+                axisLabel: { fontSize: 14 }, // 轴标签字体大小
+                axisLine: { lineStyle: { color: '#333' } } // 轴线条颜色
+            },
+            // 纵轴（频数轴）
+            yAxis: {
+                type: 'value',
+                min: 0, // 纵轴最小值设为0（避免数据失真）
+                max: 20, // 纵轴最大值设为20（覆盖最大频数16，留一定余量）
+                interval: 5, // 纵轴刻度间隔5（0、5、10、15、20）
+                axisLabel: { fontSize: 14, formatter: '{value} 次' }, // 标注“次”，明确单位
+                axisLine: { lineStyle: { color: '#333' } }
+            },
+            // 柱状图主体（频数数据）
+            series: [{
+                name: '频数',
+                type: 'bar', // 图表类型为柱状图
+                data: [7, 10, 16, 9, 8], // 对应A-E的频数
+                itemStyle: {
+                    color: function(params) {
+                        // 让最高的C柱显示深蓝色，其他柱显示浅蓝色，突出重点
+                        return params.name === 'C' ? '#1f77b4' : '#aec7e8';
+                    },
+                    borderRadius: [4, 4, 0, 0] // 柱子顶部圆角，更美观
+                },
+                // 柱子上方显示具体频数值
+                label: {
+                    show: true,
+                    position: 'top',
+                    fontSize: 12,
+                    color: '#333'
+                }
+            }]
+        };
+
+        // 将配置应用到图表，渲染显示
+        myChart.setOption(option);
+
+        // 窗口大小变化时，图表自适应（可选）
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
