@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纵向滑动 - 美少女战士熊蝶</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* 隐藏body滚动条，避免页面抖动 */
+            position: relative; /* 作为子元素的定位容器 */
+        }
+
+        /* 页面通用样式：绝对定位叠加 */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            transition: transform 0.5s ease-in-out; /* 滑动动画 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 2em;
+            letter-spacing: 4px;
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: multiply;
+        }
+
+        /* 初始状态：第2-4页在屏幕下方（不可见） */
+        .page-2 { transform: translateY(100%); }
+        .page-3 { transform: translateY(100%); }
+        .page-4 { transform: translateY(100%); }
+
+        /* 激活状态：滑动到屏幕内 */
+        .page-2.active { transform: translateY(0); }
+        .page-3.active { transform: translateY(0); }
+        .page-4.active { transform: translateY(0); }
+
+        /* 背景样式 */
+        .page-1 {
+            /* background-color: pink; */
+            background-image: url('./屏幕截图 2025-11-27 202015.png');
+        }
+        .page-2 {
+            /* background-color: burlywood; */
+            background-image: url('./屏幕截图 2025-11-27 202025.png');
+        }
+        .page-3 {
+            /* background-color: brown; */
+            background-image: url('./屏幕截图 2025-11-27 202033.png');
+        }
+        .page-4 {
+            /* background-color: paleturquoise; */
+            background-image: url('./屏幕截图 2025-11-27 202042.png');
+        }
+
+        /* 导航按钮 */
+        .nav-btn {
+            position: absolute;
+            bottom: 40px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.3);
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+        .next-btn { right: 40px; }
+        .prev-btn { left: 40px; }
+    </style>
+</head>
+<body>
+    <!-- 四个页面 -->
+    <div class="page page-1">
+        请叫我
+        <button class="nav-btn next-btn">下一页 <i class="fa fa-chevron-down"></i></button>
+    </div>
+    <div class="page page-2">
+        美少女
+        <button class="nav-btn prev-btn"><i class="fa fa-chevron-up"></i> 上一页</button>
+        <button class="nav-btn next-btn">下一页 <i class="fa fa-chevron-down"></i></button>
+    </div>
+    <div class="page page-3">
+        战士
+        <button class="nav-btn prev-btn"><i class="fa fa-chevron-up"></i> 上一页</button>
+        <button class="nav-btn next-btn">下一页 <i class="fa fa-chevron-down"></i></button>
+    </div>
+    <div class="page page-4">
+        熊蝶
+        <button class="nav-btn prev-btn"><i class="fa fa-chevron-up"></i> 上一页</button>
+    </div>
+
+    <script>
+        // 页面切换逻辑（和你的新代码逻辑一致）
+        const pages = document.querySelectorAll('.page');
+        const nextBtns = document.querySelectorAll('.next-btn');
+        const prevBtns = document.querySelectorAll('.prev-btn');
+        let currentPage = 1; // 当前显示的页面
+
+        // 下一页
+        nextBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (currentPage < 4) {
+                    // 隐藏当前页，显示下一页
+                    pages[currentPage - 1].classList.remove('active');
+                    currentPage++;
+                    pages[currentPage - 1].classList.add('active');
+                }
+            });
+        });
+
+        // 上一页
+        prevBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    // 隐藏当前页，显示上一页
+                    pages[currentPage - 1].classList.remove('active');
+                    currentPage--;
+                    pages[currentPage - 1].classList.add('active');
+                }
+            });
+        });
+
+        // 点击页面空白处也能切换（上下滑动）
+        document.addEventListener('click', (e) => {
+            // 避免点击按钮时触发
+            if (!e.target.closest('.nav-btn')) {
+                if (currentPage < 4) {
+                    // 点击空白处默认下一页
+                    pages[currentPage - 1].classList.remove('active');
+                    currentPage++;
+                    pages[currentPage - 1].classList.add('active');
+                } else {
+                    // 最后一页点击返回第一页
+                    pages[currentPage - 1].classList.remove('active');
+                    currentPage = 1;
+                    pages[currentPage - 1].classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
